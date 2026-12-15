@@ -1,7 +1,11 @@
-import Service from "../services/Service.js";
-import Controller from "../controller/Controller.js";
+import VehiculosDAO from "../dao/VehiculosDAO.js";
+import EstacionesDAO from "../dao/EstacionesDAO.js";
+import VehiculosService from "../services/VehiculosService.js";
+import VehiculosController from "../controller/VehiculosController.js";
 
-const service = new Service();
-const controller = new Controller(service);
+const vehiculosDAO = new VehiculosDAO();
+const estacionesDAO = new EstacionesDAO();
+const service = new VehiculosService(vehiculosDAO, estacionesDAO);
+const controller = new VehiculosController(service);
 
 export default controller;
